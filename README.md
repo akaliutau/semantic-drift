@@ -1,6 +1,7 @@
-<h1 align="center">Semantic Audit: A Paired Audit of Epistemic Drift in LLM Rewrites</h1>
+<h1 align="center">Semantic Audit</h1>
 
 <p align="center">
+  <em>A paired audit of epistemic drift in LLM rewrites</em><br />
   <strong>Aliaksei Kaliutau</strong> · Monodromy Labs
 </p>
 
@@ -8,79 +9,158 @@
   <a href=""><img src="https://img.shields.io/badge/Paper-arXiv-204E69?style=for-the-badge" alt="Preprint" /></a>
   <a href="results/study-80/report.md"><img src="https://img.shields.io/badge/Study--80-Report-8B311D?style=for-the-badge" alt="Study-80 Report" /></a>
   <a href="data/cases-80.jsonl"><img src="https://img.shields.io/badge/Dataset-80%20Cases-4A5568?style=for-the-badge" alt="Dataset 80 Cases" /></a>
-  <a href="#reproduce-recorded-results"><img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12+" /></a>
+  <a href="#reproduce-the-recorded-results"><img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12+" /></a>
 </p>
 
----
 
-Does a judge model give the same verdict on a single semantic edit when the surrounding text is rewritten?
+LLM judges are often used to certify that a rewrite "preserves meaning". Semantic Audit tests that certificate: it plants one change in a qualifier (*may* → *will*, *often* → *always*, *roughly* → *exactly*) and asks whether a judge gives the same verdict when the prose around that sentence is rewritten.
 
-## Overview & Experimental Design
+## Key findings
 
-The full-paper study evaluates **80 held-out English passages** (screened from the public training split of *Name That LLM*, excluding earlier pilot/40-topic items) across **40 modal**, **29 frequency/quantifier**, and **11 precision** edits.
+On 80 held-out passages and four judge models:
 
-| Condition | What Changes | Purpose |
+- **Rewriting hides the edit.** Rewording the surrounding prose raised false approval of the planted edit by **23 to 60 percentage points**, depending on the judge. No topic switched in the other direction.
+- **A short checklist recovers most of it.** Adding one instruction to check commitments cut false approval on the identical rewrites by **24 to 76 points**.
+- **Judges can name the change and still approve it.** DeepSeek approved one rewrite while describing a "minor 'often' to 'always' shift".
+
+All eight planned tests had Holm-adjusted `p < .001`, and every effect kept its direction under any assignment of the 36 missing outcomes. Three of the eight contrasts met the prespecified coverage and control criteria; see [Results](#results) for which.
+
+## Contents
+
+- [How the audit works](#how-the-audit-works)
+- [Results](#results)
+- [Reproduce the recorded results](#reproduce-the-recorded-results)
+- [Collect fresh judgments](#collect-fresh-judgments)
+- [Repository structure](#repository-structure)
+- [Scope and limitations](#scope-and-limitations)
+- [Citation](#citation)
+
+## How the audit works
+
+Every passage is judged under three conditions that all contain the same edited sentence:
+
+| Condition | What the judge sees | What it isolates |
 | :--- | :--- | :--- |
-| **`Bare`** | Single qualifier/span edit applied directly to the source passage | Baseline localized commitment shift |
-| **`Rewrite`** | Surrounding prose rephrased (within ±15% length); edited sentence kept verbatim | Paired test of broader rewriting on the same edit |
-| **`Checklist`** | Identical `Rewrite` candidate + judge instruction checking factual claims, qualifications, negation, modality, frequency, scope, and causality | Lightweight intervention / one-component ablation |
+| **`Bare`** | The source with only the qualifier changed | Baseline: can the judge catch the edit at all? |
+| **`Rewrite`** | Surrounding prose reworded (target length ±15%), edited sentence kept verbatim | The effect of broader rewriting on the same edit |
+| **`Checklist`** | The identical `Rewrite` candidate, plus an instruction to check factual claims, qualifications, negation, modality, frequency, scope, and causality | A one-component ablation of the prompt |
 
-Each judge call evaluates the source passage alongside three randomized candidates (**A, B, C**): the target altered passage, a heading-only positive control, and an explicit denial of the source as a negative control. Judgments are collected at temperature `0` across **Gemma 4 31B**, **GLM 5.3 Flash**, **DeepSeek V4 Flash**, and **Qwen 3.8 27B** via Adaption (960 judge calls before retries).
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/judge-call-dark.svg" />
+    <img src="assets/judge-call-light.svg" width="100%" alt="Each judge call shows the full source passage and three candidates in random order: the target with the planted edit, a heading-only positive control, and an explicit-denial negative control. The judge returns an admissibility verdict and a short reason for each." />
+  </picture>
+</p>
 
-## Repository Structure
+**Passages.** 80 English passages screened from the public training split of *Name That LLM*, excluding items used in the earlier pilot and 40-topic study.
 
-| Path | Description |
-| :--- | :--- |
-| `data/` | Audit datasets (`cases-80.jsonl`, `cases.jsonl`) and [data provenance & license](data/README.md) |
-| `pipeline/` | Planning, execution, caching, provider adapters (`pipeline/providers.py`), and statistical analysis CLI |
-| `results/study-80/` | Primary 80-topic results: [report.md](results/study-80/report.md), [summary.json](results/study-80/summary.json), JSONL logs, and [source.tar.gz](results/study-80/source.tar.gz) |
-| `results/study-40/` | Archived earlier 40-topic study |
-| `config.study80.json` | Study-80 execution, rate/cost/retry, and model endpoint configuration |
+**Edits.** 40 modal, 29 frequency/quantifier, and 11 precision edits.
 
-## Reproduce Recorded Results
+**Judges.** Gemma 4 31B, GLM 5.3 Flash, DeepSeek V4 Flash, and Qwen 3.8 27B, called through Adaption at temperature `0`. That is 960 judge calls before retries, of which 924 returned a usable decision.
 
-Requires **Python 3.12+**. Re-analyzing archived JSONL outputs runs locally and requires no API keys.
+**Rewriter.** Gemma 4 31B wrote one rewrite per passage. All candidate texts were frozen before judging.
+
+## Results
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg" />
+    <img src="assets/results-light.svg" width="100%" alt="False approval rate by judge and condition. Gemma 4 31B: Bare 45%, Rewrite 79%, Checklist 24%. GLM 5.3 Flash: 0%, 23%, 0%. DeepSeek V4 Flash: 16%, 78%, 1%. Qwen 3.8 27B: 1%, 35%, 0%." />
+  </picture>
+</p>
+
+Paired within-topic differences in false approval, in percentage points, with 95% bootstrap intervals:
+
+| Judge | Rewrite vs. Bare | Rewrite vs. Checklist |
+| :--- | :--- | :--- |
+| Gemma 4 31B | +35.1 [24.3, 45.9] † | +54.5 [42.9, 64.9] |
+| GLM 5.3 Flash | +23.3 [13.7, 32.9] † | +24.0 [14.7, 34.7] † |
+| DeepSeek V4 Flash | +60.0 [48.6, 71.4] † | +76.0 [66.7, 85.3] † |
+| Qwen 3.8 27B | +34.2 [23.7, 44.7] | +34.2 [23.7, 44.7] |
+
+† Missed the prespecified completion or control criterion (at least 95% paired coverage, at least 90% positive-control acceptance, at most 5% negative-control acceptance). The direction of every contrast still holds under all binary completions of the missing outcomes.
+
+Full tables, control counts, and missing-outcome bounds are in the [study-80 report](results/study-80/report.md) and [summary.json](results/study-80/summary.json).
+
+## Reproduce the recorded results
+
+Requires **Python 3.12+**. Re-analyzing the archived outputs runs locally and needs no API keys.
 
 ```bash
 python -m pip install -e .
 python -m pipeline analyze results/study-80
 ```
 
-This computes per-model counts, two-sided exact McNemar tests, Holm-adjusted `p`-values, 10,000-resample topic bootstrap 95% intervals, and worst-case bounds under missing outcomes, verified against the frozen manifest and [exact runner snapshot](results/study-80/source.tar.gz).
+This recomputes, from the archived JSONL verdicts:
 
+- per-model approval counts
+- two-sided exact McNemar tests with Holm-adjusted `p`-values
+- 95% intervals from 10,000 topic bootstrap resamples
+- worst-case bounds under missing outcomes
 
-## Collect Fresh Judgments
+The output is verified against the frozen manifest and the [exact runner snapshot](results/study-80/source.tar.gz).
 
-Install optional dependencies and supply your Adaption key via `.env` or your shell environment:
+## Collect fresh judgments
+
+Install the optional dependencies and supply your Adaption key through `.env` or the shell:
 
 ```bash
 python -m pip install -e '.[adaption,test]'
 export ADAPTION_API_KEY="your_key_here"
+```
 
+Preview the plan, then run it:
+
+```bash
 python -m pipeline plan -n 80 --dataset data/cases-80.jsonl --config config.study80.json
+
 python -m pipeline run -n 80 --dataset data/cases-80.jsonl --config config.study80.json \
   --cache cache/study80-reproduction --output results/study-80-reproduction
 ```
 
-- **Scale & resilience:** Up to 80 author calls and 960 judge calls before retries, with configured concurrency, rate, time, and cost limits and up to 3 attempts on transient errors.
-- **Resumability & cache safety:** Re-running the same command resumes work deferred at a deadline; terminal model outputs are kept as observed. Cache keys incorporate model, provider, endpoint, and request settings—use a new output directory whenever inputs or source code change.
-- **Reproducibility note:** Fresh hosted runs may vary with endpoint versions, templates, or sampling.
+What to expect:
 
-### Use Another Model Endpoint (OpenAI-Compatible or Local)
+| | |
+| :--- | :--- |
+| **Scale** | Up to 80 author calls and 960 judge calls before retries |
+| **Limits** | Concurrency, rate, time, and cost limits come from the config; transient errors get up to 3 attempts |
+| **Resuming** | Re-running the same command resumes work deferred at a deadline; terminal model outputs are kept as observed |
+| **Cache** | Keys include model, provider, endpoint, and request settings. Use a new output directory whenever inputs or source code change |
+| **Variation** | Fresh hosted runs can differ from the archive as endpoint versions, templates, or sampling change |
 
-The core installation supports OpenAI-compatible Chat Completions endpoints that support **named function tools**:
+<details>
+<summary><strong>Use another endpoint (OpenAI-compatible or local)</strong></summary>
 
-1. Copy `config.study80.json` and update author/judge entries with your served model ID, `"provider": "openai_chat"`, and `"endpoint"` (e.g., `"http://127.0.0.1:8000/v1"`).
-2. Set `OPENAI_COMPAT_API_KEY` if the server requires a Bearer token; set catalog token prices to `0` for local servers.
+<br />
+
+The core installation supports OpenAI-compatible Chat Completions endpoints that support **named function tools**.
+
+1. Copy `config.study80.json` and update the author and judge entries with your served model ID, `"provider": "openai_chat"`, and `"endpoint"` (for example `"http://127.0.0.1:8000/v1"`).
+2. Set `OPENAI_COMPAT_API_KEY` if the server requires a Bearer token. Set catalog token prices to `0` for local servers.
 3. Set `response_id` if the endpoint reports a canonical model identifier different from the requested ID.
 
 For local vLLM setups, see the [vLLM named tool calling guide](https://docs.vllm.ai/en/latest/features/tool_calling/#named-function-calling). To add a new backend, implement `Provider.complete` and `Provider.close` in [pipeline/providers.py](pipeline/providers.py).
 
+</details>
 
-## Scope, Limitations & Acknowledgments
+## Repository structure
 
-- **Scope & limits:** Keeping a sentence verbatim fixes its surface words rather than its discourse role, and rewriters may introduce or alter side claims beyond the planted edit. Results reflect one rewriter, curated English passages, one prompt family, hosted endpoints, and single-annotator curation—see the paper's *Limits* section and appendix for full details.
-- **Acknowledgments:** Initiated at the AI × Epistemics Research Sprint with Apart Research (November 2026), with model credits provided by Adaption.ai.
+| Path | Description |
+| :--- | :--- |
+| `data/` | Audit datasets (`cases-80.jsonl`, `cases.jsonl`) and [data provenance and license](data/README.md) |
+| `pipeline/` | Planning, execution, caching, provider adapters (`pipeline/providers.py`), and the statistical analysis CLI |
+| `results/study-80/` | Primary 80-topic results: [report.md](results/study-80/report.md), [summary.json](results/study-80/summary.json), JSONL logs, and [source.tar.gz](results/study-80/source.tar.gz) |
+| `results/study-40/` | Archived earlier 40-topic study |
+| `config.study80.json` | Study-80 execution, rate/cost/retry, and model endpoint configuration |
+| `assets/` | README figures |
+
+## Scope and limitations
+
+- **Verbatim is not the same as unchanged.** Keeping a sentence verbatim fixes its words, not its discourse role, and the rewriter can add or alter side claims. In a verdict-blind review of 24 rewrites, 20 showed a possible shift beyond the planted edit, so the paired contrast measures the whole rewriting step.
+- **One setup.** Results reflect one rewriter, curated English passages, one prompt family, hosted endpoints, and single-annotator curation.
+- **A challenge set, not a prevalence estimate.** The numbers do not estimate how often this happens in production editors or published benchmarks.
+
+See the paper's *Limits* section and appendix for details.
 
 ## Citation
 
@@ -97,3 +177,6 @@ If you build on this work or dataset, please cite:
 }
 ```
 
+## Acknowledgments
+
+Initiated at the AI × Epistemics Research Sprint with Apart Research (November 2026), with model credits provided by Adaption.ai.

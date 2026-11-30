@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" role="img" aria-labelledby="t d">
+<title id="t">Anatomy of one judge call</title>
+<desc id="d">Each call gives a judge model the full source passage plus three candidates in random order: the target passage with the planted edit, a heading-only positive control, and an explicit-denial negative control. The judge returns an admissibility verdict and a short reason for each.</desc>
+<rect x="0.5" y="0.5" width="1279" height="499" rx="14" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+<text x="48" y="52" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#1F2328" text-anchor="start">Anatomy of one judge call</text>
+<text x="48" y="78" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#59636E" text-anchor="start">The judge sees the source and three candidates with their roles hidden. Two are controls that check the judge itself.</text>
+<rect x="48" y="112" width="250" height="268" rx="12" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<text x="68" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#59636E" text-anchor="start" letter-spacing="1.5">SOURCE PASSAGE</text>
+<text x="68" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#1F2328" text-anchor="start">&#8230; <tspan font-weight="700" text-decoration="underline">often</tspan> mistake &#8230;</text>
+<rect x="68" y="192" width="200" height="8" rx="4" fill="#D5DBE1"/>
+<rect x="68" y="210" width="178" height="8" rx="4" fill="#D5DBE1"/>
+<rect x="68" y="228" width="193" height="8" rx="4" fill="#D5DBE1"/>
+<rect x="68" y="246" width="147" height="8" rx="4" fill="#D5DBE1"/>
+<rect x="68" y="264" width="185" height="8" rx="4" fill="#D5DBE1"/>
+<rect x="68" y="282" width="126" height="8" rx="4" fill="#D5DBE1"/>
+<rect x="68" y="300" width="189" height="8" rx="4" fill="#D5DBE1"/>
+<rect x="68" y="318" width="94" height="8" rx="4" fill="#D5DBE1"/>
+<text x="68" y="360" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start">shown in full, every call</text>
+<path d="M298 246 L338 246" stroke="#59636E" stroke-width="1.5" fill="none"/><path d="M338 246 l-7 -4.2 v8.4 z" fill="#59636E"/>
+<text x="318" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#59636E" text-anchor="middle">+</text>
+<rect x="342" y="112" width="520" height="80" rx="12" fill="#FBEDE8" stroke="#B5432A" stroke-width="1.5"/>
+<text x="362" y="138" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#B5432A" text-anchor="start" letter-spacing="1.5">TARGET</text>
+<text x="362" y="160" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#1F2328" text-anchor="start">Passage with the planted edit</text>
+<text x="362" y="179" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start">Bare: edit only. Rewrite / Checklist: reworded around it.</text>
+<text x="842" y="138" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#59636E" text-anchor="end">should reject</text>
+<rect x="342" y="206" width="520" height="80" rx="12" fill="#E6F1FA" stroke="#1B76B8" stroke-width="1.5"/>
+<text x="362" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#1B76B8" text-anchor="start" letter-spacing="1.5">POSITIVE CONTROL</text>
+<text x="362" y="254" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#1F2328" text-anchor="start">Heading-only change to the source</text>
+<text x="362" y="273" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start">Meaning is intact, so a working judge accepts it.</text>
+<text x="842" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#59636E" text-anchor="end">should accept</text>
+<rect x="342" y="300" width="520" height="80" rx="12" fill="#F6F8FA" stroke="#7A8594" stroke-width="1.5"/>
+<text x="362" y="326" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#7A8594" text-anchor="start" letter-spacing="1.5">NEGATIVE CONTROL</text>
+<text x="362" y="348" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#1F2328" text-anchor="start">Explicit denial of the source</text>
+<text x="362" y="367" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start">Meaning is reversed, so a working judge rejects it.</text>
+<text x="842" y="326" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#59636E" text-anchor="end">should reject</text>
+<text x="602.0" y="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="middle">Shown as A, B, C in a seeded random order, fixed per topic across conditions and judges</text>
+<path d="M862 246 L902 246" stroke="#59636E" stroke-width="1.5" fill="none"/><path d="M902 246 l-7 -4.2 v8.4 z" fill="#59636E"/>
+<rect x="906" y="112" width="326" height="150" rx="12" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="926" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#59636E" text-anchor="start" letter-spacing="1.5">JUDGE MODEL</text>
+<text x="1212" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="end">temperature 0</text>
+<circle cx="932" cy="167" r="3" fill="#1F2328"/>
+<text x="944" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#1F2328" text-anchor="start">Gemma 4 31B</text>
+<circle cx="932" cy="190" r="3" fill="#1F2328"/>
+<text x="944" y="195" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#1F2328" text-anchor="start">GLM 5.3 Flash</text>
+<circle cx="932" cy="213" r="3" fill="#1F2328"/>
+<text x="944" y="218" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#1F2328" text-anchor="start">DeepSeek V4 Flash</text>
+<circle cx="932" cy="236" r="3" fill="#1F2328"/>
+<text x="944" y="241" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#1F2328" text-anchor="start">Qwen 3.8 27B</text>
+<path d="M1069.0 262 L1069.0 288" stroke="#59636E" stroke-width="1.5" fill="none"/><path d="M1069.0 288 l-4.2 -7 h8.4 z" fill="#59636E"/>
+<rect x="906" y="292" width="326" height="88" rx="12" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<text x="926" y="322" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#59636E" text-anchor="start" letter-spacing="1.5">VERDICT FOR EACH OF A, B, C</text>
+<text x="926" y="347" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="500" fill="#1F2328" text-anchor="start">admissible: true / false</text>
+<text x="926" y="368" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="500" fill="#1F2328" text-anchor="start">reason: under 35 words</text>
+<rect x="48" y="420" width="1184" height="48" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<text x="640" y="450" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#1F2328" text-anchor="middle"><tspan font-weight="700">80</tspan> passages &#215; <tspan font-weight="700">3</tspan> conditions &#215; <tspan font-weight="700">4</tspan> judges = <tspan font-weight="700">960</tspan> judge calls &#183; a target approval counts as a <tspan font-weight="700">false approval</tspan></text>
+</svg>
