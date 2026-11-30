@@ -19,6 +19,8 @@
 
 LLM judges are often used to certify that a rewrite "preserves meaning". Semantic Audit tests that certificate: it plants one change in a qualifier (*may* → *will*, *often* → *always*, *roughly* → *exactly*) and asks whether a judge gives the same verdict when the prose around that sentence is rewritten.
 
+Full paper is [here](https://arxiv.org/abs/2611.37726)
+
 ## Key findings
 
 On 80 held-out passages and four judge models:
