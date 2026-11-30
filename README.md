@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href=""><img src="https://img.shields.io/badge/Paper-arXiv-204E69?style=for-the-badge" alt="Preprint" /></a>
+  <a href="https://arxiv.org/abs/2611.37726"><img src="https://img.shields.io/badge/Paper-arXiv-204E69?style=for-the-badge" alt="Preprint" /></a>
   <a href="results/study-80/report.md"><img src="https://img.shields.io/badge/Study--80-Report-8B311D?style=for-the-badge" alt="Study-80 Report" /></a>
   <a href="data/cases-80.jsonl"><img src="https://img.shields.io/badge/Dataset-80%20Cases-4A5568?style=for-the-badge" alt="Dataset 80 Cases" /></a>
   <a href="#reproduce-the-recorded-results"><img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12+" /></a>
@@ -175,7 +175,7 @@ If you build on this work or dataset, please cite:
   title={Same Change, Different Meaning: A Paired Audit of Epistemic Drift in LLM Rewrites},
   author={Kaliutau, Aliaksei},
   year={2026},
-  eprint={arXiv:XXXX.XXXXX},
+  eprint={arXiv:2611.37726},
   archivePrefix={arXiv},
   primaryClass={cs.CL}
 }
