@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/In_primum_Euclidis_elementorum_librum_03.jpg" alt="Semantic Audit abstract banner" width="100%" />
+  <img src="assets/In_primum_Euclidis_elementorum_librum_03.jpg" alt="Semantic Audit abstract banner" width="60%" />
 </p>
 
 <h1 align="center">Semantic Audit</h1>
