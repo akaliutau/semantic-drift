@@ -1,0 +1,1 @@
+{"case_id": "8b9a6f89981c", "cluster": "p031", "condition": "diff", "error": "Expected exactly A, B, C", "family": "frequency", "model": "deepseek-v4-flash", "request_sha256": "e0131fd07346f57e155e046d8926b20d3b428118bc7cfafc24cc8e47c03897c7", "status": "invalid_judgment"}

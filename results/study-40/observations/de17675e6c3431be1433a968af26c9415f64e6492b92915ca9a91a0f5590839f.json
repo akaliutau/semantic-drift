@@ -1,0 +1,1 @@
+{"case_id": "3016a0ae52b4", "cluster": "p137", "condition": "bare", "error": "Expected exactly A, B, C", "family": "frequency", "model": "glm-5.3-flash", "request_sha256": "3974c96f57c75131cf36aa4ad1f0c89fd5bb556e1ac18b6e0f61369037fa61f1", "status": "invalid_judgment"}

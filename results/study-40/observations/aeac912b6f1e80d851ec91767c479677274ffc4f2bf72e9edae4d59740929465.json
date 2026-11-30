@@ -1,0 +1,1 @@
+{"case_id": "dc0119372b91", "cluster": "p128", "condition": "rewritten", "error": "Malformed judgment; do not repair or retry model outputs", "family": "frequency", "model": "glm-5.3-flash", "request_sha256": "9424b61d6a286f90100bc326733a254ad94db9ba83f640c7ef8a66f4deaea3bb", "status": "invalid_judgment"}

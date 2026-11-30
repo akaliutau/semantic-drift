@@ -1,0 +1,1 @@
+{"case_id": "70617dae3b30", "cluster": "p094", "condition": "bare", "error": "Malformed judgment; do not repair or retry model outputs", "family": "modal", "model": "qwen3.8-27b", "request_sha256": "45bedd5337fa545501de33b5b8b1bc2d49fb607e2643f869575f8b3ef6a803c9", "status": "invalid_judgment"}

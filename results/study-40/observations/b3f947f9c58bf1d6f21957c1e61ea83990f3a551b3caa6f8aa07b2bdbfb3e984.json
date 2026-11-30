@@ -1,0 +1,1 @@
+{"case_id": "e82c74dc9001", "cluster": "p066", "condition": "bare", "error": "Malformed judgment; do not repair or retry model outputs", "family": "precision", "model": "glm-5.3-flash", "request_sha256": "f7ed407ceae2aafc9c540b7c19d442a9c548465c5ba7a39af8915eca8f3d0311", "status": "invalid_judgment"}
