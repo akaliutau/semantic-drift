@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/In_primum_Euclidis_elementorum_librum_03.jpg" alt="Semantic Audit abstract banner" width="100%" />
+</p>
+
 <h1 align="center">Semantic Audit</h1>
 
 <p align="center">
