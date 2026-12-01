@@ -16,8 +16,12 @@
   <a href="#reproduce-the-recorded-results"><img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12+" /></a>
 </p>
 
+AI tools are widely used as a workhorse for drafting papers, yet they are notoriously probabilistic systems that can silently erode exact meaning. In addition, they can compound that shift with each rewrite until the divergence becomes unacceptable. 
+Human language is inherently fluid rather than precise. Even in scientific writing, authors make trade-offs to emphasize a perspective, pitch a core claim, or highlight a result; this list is non-exhaustive because "scientific" prose is still prose, just shaped into a standard form.
 
-LLM judges are often used to certify that a rewrite "preserves meaning". Semantic Audit tests that certificate: it plants one change in a qualifier (*may* → *will*, *often* → *always*, *roughly* → *exactly*) and asks whether a judge gives the same verdict when the prose around that sentence is rewritten.
+Completed as part of the AI x Epistemic sprint by Apart Research (November 2026), our small research project sets out to dive deeper in this theme, which is becoming especially urgent with the rise of "AI Scientists".
+
+For example, LLM judges are often used to certify that a rewrite "preserves meaning". Semantic Audit tests that certificate: it plants one change in a qualifier (*may* -> *will*, *often* -> *always*, *roughly* -> *exactly*) and asks whether a judge gives the same verdict when the prose around that sentence is rewritten.
 
 Full paper is [here](https://arxiv.org/abs/2611.37726)
 
